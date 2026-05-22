@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>About Page</h1>
+    <a href=" {% url "home" %} ">home</a>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Student age</th>
+          <th>Student qualification</th>
+        </tr>
+      </thead>
+      <tbody>
+       {% if data %}
+         {% for d in data %}
+         <tr>
+           <td>{{d.name}}</td>
+           <td>{{d.age}}</td>
+            <td>{{d.qualification}}</td>
+          </tr>
+        {% endfor %}
+        
+        {% else %}
+         <tr>
+            <td colspan="3">no students found</td>
+         </tr>
+       {% endif %}
+      </tbody>
+    </table>
+  </body>
+</html>
